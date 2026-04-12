@@ -18,7 +18,7 @@ class BaseScraper {
   async fetchPage(url) {
     const response = await fetch(url, {
       headers: {
-        'User-Agent': 'ComposerCentral Bot (educational aggregator; contact@composercentral.com)',
+        'User-Agent': 'ComposerCentral Bot (educational aggregator)',
         'Accept': 'text/html,application/xhtml+xml',
       },
     });
@@ -41,7 +41,7 @@ class BaseScraper {
 
     try {
       const page = await browser.newPage();
-      await page.setUserAgent('ComposerCentral Bot (educational aggregator; contact@composercentral.com)');
+      await page.setUserAgent('ComposerCentral Bot (educational aggregator)');
       await page.goto(url, { waitUntil: 'networkidle2', timeout: 30000 });
       const html = await page.content();
       return cheerio.load(html);
